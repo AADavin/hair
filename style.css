@@ -7,11 +7,19 @@
   --eye-bg: #cfc8c0;
   --accent: #9cc0f0;
   --on-accent: #111;
-  --blue: #5d8fd0;
-  --intermediate: #8a8f4a;
-  --brown: #6e4526;
+  --eye-blue: #5d8fd0;
+  --eye-intermediate: #8a8f4a;
+  --eye-brown: #6e4526;
+  --hair-blond: #e0c98f;
+  --hair-red: #c4602b;
+  --hair-brown: #6b4a30;
+  --hair-black: #0f0d0c;
+  --shade-light: #cbb89a;
+  --shade-dark: #4a3a2c;
+  --chip-eye: #5d8fd0;
+  --chip-hair: #c4602b;
   --group-switch: #2c2a3a;
-  --group-protein: #2f2a24;
+  --group-mc1r: #33261f;
   --group-other: #24302a;
 }
 @media (prefers-color-scheme: light) {
@@ -23,8 +31,9 @@
     --line: #ddd6ce;
     --accent: #2f62a8;
     --on-accent: #fff;
+    --hair-black: #1a1614;
     --group-switch: #eceaf6;
-    --group-protein: #f4eee6;
+    --group-mc1r: #f7ebe3;
     --group-other: #e8f1ea;
   }
 }
@@ -57,9 +66,10 @@ main {
 
 /* The eye */
 .eye-card { background: var(--eye-bg); border-radius: 8px; padding: 6px; }
-.eye-card svg, .crowd svg { display: block; width: 100%; height: auto; }
+.eye-card svg, .crowd svg { display: block; width: 100%; height: auto; border-radius: 5px; }
 .drawn { margin: 8px 0 0; font-weight: 600; }
 
+.odds h4 { font-size: 13px; color: var(--muted); font-weight: 600; margin: 10px 0 4px; }
 .odds-bar { display: flex; height: 14px; border-radius: 7px; overflow: hidden; background: var(--line); }
 .odds-bar span { display: block; height: 100%; transition: width 0.25s; }
 .odds-list { list-style: none; padding: 0; margin: 6px 0 0; display: flex; gap: 14px; flex-wrap: wrap; font-size: 14px; }
@@ -88,11 +98,16 @@ main {
 .group { border-radius: 8px; padding: 8px 10px; margin-bottom: 10px; }
 .group h3 { margin: 0 0 6px; font-size: 13px; color: var(--muted); font-weight: 600; }
 .group.switch { background: var(--group-switch); }
-.group.protein { background: var(--group-protein); }
+.group.mc1r { background: var(--group-mc1r); }
 .group.other { background: var(--group-other); }
-.row { display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 10px; padding: 3px 0; }
+.row { display: grid; grid-template-columns: minmax(0, 1fr) 82px 22px; align-items: center; gap: 10px; padding: 2px 4px; margin: 0 -4px; border-radius: 5px; }
+.row.changed { background: color-mix(in srgb, var(--accent) 14%, transparent); }
+.locus { display: flex; flex-wrap: wrap; align-items: baseline; row-gap: 2px; }
 .locus .name { font-weight: 600; }
 .locus .rs { color: var(--muted); font-size: 13px; margin-left: 6px; }
+.chip { font-size: 11px; line-height: 1; padding: 2px 5px; border-radius: 9px; margin-left: 5px; vertical-align: 1px; border: 1px solid; }
+.chip.eye { color: var(--chip-eye); border-color: var(--chip-eye); }
+.chip.hair { color: var(--chip-hair); border-color: var(--chip-hair); }
 .alleles { display: flex; align-items: center; gap: 5px; color: var(--muted); }
 .allele {
   font: 600 15px/1 ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -104,8 +119,7 @@ main {
   cursor: pointer;
 }
 .allele:hover, .allele:focus-visible { border-color: var(--accent); outline: none; }
-.allele.light { box-shadow: inset 0 -3px 0 var(--blue); }
-.allele.dark { box-shadow: inset 0 -3px 0 var(--brown); }
+.allele.variant { box-shadow: inset 0 -3px 0 var(--hair-red); }
 .info, .i-mark {
   display: inline-grid; place-items: center;
   width: 22px; height: 22px;
@@ -118,9 +132,6 @@ main {
 .i-mark { width: 18px; height: 18px; font-size: 11px; vertical-align: -3px; }
 .info { cursor: pointer; }
 .info[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
-.legend { font-size: 13px; color: var(--muted); margin-top: 4px; }
-.legend span { display: inline-block; width: 14px; height: 3px; vertical-align: 3px; margin: 0 4px 0 10px; }
-.legend span:first-child { margin-left: 0; }
 
 /* The panel */
 .panel { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; }
@@ -131,6 +142,9 @@ main {
 .allele-note { border-left: 3px solid var(--line); padding: 2px 0 2px 10px; margin: 8px 0; }
 .allele-note .tag { font-size: 12px; border: 1px solid var(--line); border-radius: 4px; padding: 0 5px; margin-left: 6px; color: var(--muted); }
 .allele-note .num { color: var(--muted); font-size: 14px; }
+.effects { border-collapse: collapse; font-size: 14px; width: 100%; margin-bottom: 12px; }
+.effects td { padding: 3px 0; border-bottom: 1px solid var(--line); }
+.effects td:last-child { text-align: right; color: var(--muted); padding-left: 10px; }
 .back { background: none; border: 0; padding: 0; font: inherit; color: var(--accent); cursor: pointer; text-decoration: underline; }
 
 footer { border-top: 1px solid var(--line); padding-top: 14px; padding-bottom: 30px; color: var(--muted); font-size: 14px; }

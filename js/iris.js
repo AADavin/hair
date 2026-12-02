@@ -76,8 +76,9 @@
 
   let uid = 0;
 
-  // Returns the SVG for one eye. `fibres` and `steps` set the detail: 220 and 7 for a big eye, 90 and 5 for a small one.
-  function eyeSVG(t, opts = {}) {
+  // Returns the inner markup of one eye, in a 200 x 124 box. `fibres` and `steps` set the detail:
+  // 220 and 7 for a big eye, 90 and 5 for a small one.
+  function eyeMarkup(t, opts = {}) {
     const fibres = opts.fibres || 220;
     const id = "eye" + uid++;
     const rand = rng(t.seed);
@@ -143,9 +144,14 @@
     parts.push(`<path d="${lids}" fill="none" stroke="#3a302a" stroke-width="1.6" stroke-linejoin="round"/>`);
     parts.push(`<path d="M 18 62 Q 100 -6 182 62" fill="none" stroke="#2a221d" stroke-width="3.2" stroke-linecap="round"/>`);
 
-    const label = opts.label ? ` aria-label="${opts.label}"` : ` aria-hidden="true"`;
-    return `<svg viewBox="0 0 200 124" role="img"${label} xmlns="http://www.w3.org/2000/svg">${parts.join("")}</svg>`;
+    return parts.join("");
   }
 
-  window.Iris = { rng, traits, eyeSVG };
+  // Returns the SVG for one eye.
+  function eyeSVG(t, opts = {}) {
+    const label = opts.label ? ` aria-label="${opts.label}"` : ` aria-hidden="true"`;
+    return `<svg viewBox="0 0 200 124" role="img"${label} xmlns="http://www.w3.org/2000/svg">${eyeMarkup(t, opts)}</svg>`;
+  }
+
+  window.Iris = { rng, traits, eyeMarkup, eyeSVG };
 })();

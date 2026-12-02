@@ -3,26 +3,33 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Eye colour builder</title>
+  <title>Eye and hair colour builder</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header>
-    <h1>Eye colour builder</h1>
-    <p class="lede">Choose the alleles at six DNA variants and see the eye they give.</p>
+    <h1>Eye and hair colour builder</h1>
+    <p class="lede">Choose the alleles at 24 DNA variants and see the eyes and hair they give.</p>
   </header>
 
   <main>
-    <section class="col" aria-labelledby="h-eye">
-      <h2 id="h-eye">The eye</h2>
-      <div class="eye-card" id="eye"></div>
+    <section class="col" aria-labelledby="h-person">
+      <h2 id="h-person">The person</h2>
+      <div class="eye-card" id="face"></div>
       <p class="drawn" id="drawn" aria-live="polite"></p>
 
       <div class="odds" aria-labelledby="h-odds">
         <h3 id="h-odds">The odds for this genotype</h3>
-        <div class="odds-bar" id="odds-bar" aria-hidden="true"></div>
-        <ul class="odds-list" id="odds-list"></ul>
+        <h4>Eye colour</h4>
+        <div class="odds-bar" id="odds-eye-bar" aria-hidden="true"></div>
+        <ul class="odds-list" id="odds-eye-list"></ul>
+        <h4>Hair colour</h4>
+        <div class="odds-bar" id="odds-hair-bar" aria-hidden="true"></div>
+        <ul class="odds-list" id="odds-hair-list"></ul>
+        <h4>Hair shade</h4>
+        <div class="odds-bar" id="odds-shade-bar" aria-hidden="true"></div>
+        <ul class="odds-list" id="odds-shade-list"></ul>
       </div>
 
       <button type="button" class="again" id="again">Another person with this genotype</button>
@@ -38,8 +45,9 @@
 
     <section class="col" aria-labelledby="h-geno">
       <h2 id="h-geno">The genotype</h2>
-      <p class="hint">Click an allele, or use the arrow keys, to change it. The <span class="i-mark" aria-hidden="true">i</span> button explains its gene in the panel.</p>
+      <p class="hint">Click an allele, or use the arrow keys, to change it. The <span class="i-mark" aria-hidden="true">i</span> button explains its gene in the panel. The tags show which model reads each variant. A red line marks an MC1R allele that changes the receptor.</p>
       <div id="genotype"></div>
+      <button type="button" class="back" id="reset">Back to the starting genotype</button>
     </section>
 
     <section class="col" aria-labelledby="h-about">
@@ -51,20 +59,26 @@
   <footer>
     <h2>Sources</h2>
     <ul>
-      <li>The odds: the IrisPlex model as the <a href="https://hirisplex.erasmusmc.nl/">HIrisPlex-S web tool</a> (Erasmus MC) runs it in December 2026.</li>
+      <li>The odds: the IrisPlex and HIrisPlex models as the <a href="https://hirisplex.erasmusmc.nl/">HIrisPlex-S web tool</a> (Erasmus MC) runs them in December 2026.</li>
       <li>The model: Walsh S. et al. 2011, <a href="https://www.sciencedirect.com/science/article/abs/pii/S1872497310000323">IrisPlex: a sensitive DNA tool for accurate prediction of blue and brown eye colour in the absence of ancestry information</a>. Forensic Science International: Genetics.</li>
       <li>Accuracy in Slovenians: Kastelic V. et al. 2013, <a href="https://doi.org/10.3325/cmj.2013.54.381">Croatian Medical Journal</a>. In Poles: Pośpiech E. et al. 2016, <a href="https://doi.org/10.1007/s00414-016-1388-2">International Journal of Legal Medicine</a>.</li>
       <li>61 regions, 53% of variation: Simcoe M. et al. 2021, <a href="https://doi.org/10.1126/sciadv.abd1239">Science Advances</a>.</li>
-      <li>Allele shares in 757 Danes, Swedes and Italians: Meyer O. S. et al. 2021, <a href="https://doi.org/10.3390/genes12060821">Genes</a>.</li>
+      <li>Allele shares in about 34,000 non-Finnish Europeans: <a href="https://gnomad.broadinstitute.org/">gnomAD</a> v4 genomes, read through <a href="https://rest.ensembl.org/">Ensembl</a>.</li>
       <li>Brown eyes with G/G: Meyer O. S. et al. 2020, <a href="https://doi.org/10.1371/journal.pone.0239131">PLoS ONE</a>. Blue eyes with A: Salvo N. M. et al. 2023, <a href="https://doi.org/10.3390/genes14030698">Genes</a>.</li>
-      <li>The genes: Brancato D. et al. 2023, <a href="https://doi.org/10.3390/genes14081604">Genes</a>.</li>
+      <li>The eye genes: Brancato D. et al. 2023, <a href="https://doi.org/10.3390/genes14081604">Genes</a>.</li>
+      <li>The hair model: Branicki W. et al. 2011, <a href="https://doi.org/10.1007/s00439-010-0939-8">Human Genetics</a>. HIrisPlex and its accuracy: Walsh S. et al. 2013, <a href="https://doi.org/10.1016/j.fsigen.2012.07.005">Forensic Science International: Genetics</a>.</li>
+      <li>Hair pigments: Ito S. and Wakamatsu K. 2011, <a href="https://doi.org/10.1111/j.1468-3083.2011.04278.x">Journal of the European Academy of Dermatology and Venereology</a>.</li>
+      <li>MC1R and red hair: Duffy D. L. et al. 2004, <a href="https://doi.org/10.1093/hmg/ddh043">Human Molecular Genetics</a>; Beaumont K. A. et al. 2007, <a href="https://doi.org/10.1093/hmg/ddm177">Human Molecular Genetics</a>; Morgan M. D. et al. 2018, <a href="https://doi.org/10.1038/s41467-018-07691-z">Nature Communications</a>.</li>
+      <li>124 regions for hair colour: Hysi P. G. et al. 2018, <a href="https://doi.org/10.1038/s41588-018-0100-5">Nature Genetics</a>. Hair darkening in childhood: Kukla-Bartoszek M. et al. 2018, <a href="https://doi.org/10.1016/j.fsigen.2018.06.007">Forensic Science International: Genetics</a>.</li>
+      <li>The blond allele of KITLG: Guenther C. A. et al. 2014, <a href="https://doi.org/10.1038/ng.2991">Nature Genetics</a>. IRF4: Han J. et al. 2008, <a href="https://doi.org/10.1371/journal.pgen.1000074">PLoS Genetics</a>; Praetorius C. et al. 2013, <a href="https://doi.org/10.1016/j.cell.2013.10.022">Cell</a>. Other hair variants: Sulem P. et al. 2007, <a href="https://doi.org/10.1038/ng.2007.13">Nature Genetics</a>; Kenny E. E. et al. 2012, <a href="https://doi.org/10.1126/science.1217849">Science</a>.</li>
     </ul>
     <p>Inspired by the <a href="https://jblanca.net/cat_coat/builder/">cat coat builder</a>.</p>
   </footer>
 
-  <script src="js/irisplex.js"></script>
+  <script src="js/hirisplex.js"></script>
   <script src="js/model.js"></script>
   <script src="js/iris.js"></script>
+  <script src="js/hair.js"></script>
   <script src="js/texts.js"></script>
   <script src="js/app.js"></script>
 </body>

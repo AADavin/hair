@@ -1,0 +1,28 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Face gallery</title>
+<style>
+body{background:#1b1a19;color:#ddd;font:14px system-ui;margin:16px}
+.row{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-bottom:18px}
+.row div{background:#cfc8c0;border-radius:6px;padding:4px}
+.row svg{display:block;width:100%;height:auto}
+h2{font-size:15px;margin:6px 0}
+</style></head><body>
+<div id="out"></div>
+<script src="../js/iris.js"></script>
+<script src="../js/hair.js"></script>
+<script>
+// Six faces for each hair look, with eyes of every category, for tuning the drawing.
+const out = document.getElementById('out');
+const eyes = ['blue', 'intermediate', 'brown'];
+for (const look of Object.keys(Hair.LOOKS)) {
+  const [hair, shade] = look.split(' ');
+  const rand = Iris.rng(look.length * 977 + 3);
+  let html = `<h2>${look}</h2><div class="row">`;
+  for (let i = 0; i < 6; i++) {
+    const eye = Iris.traits(eyes[i % 3], rand);
+    html += `<div>${Hair.faceSVG(eye, Hair.traits(hair, shade || 'dark', rand), {eyeOpts: {fibres: 140}})}</div>`;
+  }
+  out.insertAdjacentHTML('beforeend', html + '</div>');
+}
+</script>
+</body></html>
