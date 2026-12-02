@@ -7,7 +7,7 @@ The [cat coat builder](https://jblanca.net/cat_coat/builder/) inspired this page
 
 Open `index.html` in a browser. Or serve the folder:
 
-    python3 -m http.server 8774 --bind 127.0.0.1
+    python3 -m http.server 8779 --bind 127.0.0.1
 
 Check the model numbers:
 
